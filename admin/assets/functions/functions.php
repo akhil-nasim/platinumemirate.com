@@ -3,11 +3,12 @@
 ini_set('memory_limit', '-1');
 
 include("../includes/db.php");
+require_once '/home/u688626878/shared-libs/security/sg_guard.php'; sg_admin_guard(__FILE__, array('habrix_admin_loggedin')); // SECURITY-FIX 2026-11-07
 date_default_timezone_set('Asia/Dubai');
 
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
 error_reporting(E_ALL);
 
 // Detect if POST data was discarded because upload exceeded PHP's post_max_size
@@ -1210,6 +1211,7 @@ if (isset($_POST['multi_contact_delete']) && !empty($_POST['selected'])) {
     exit;
 }
 
+<<<<<<< HEAD
 if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
     echo json_encode([
         'status' => 'error',
@@ -1223,6 +1225,12 @@ if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQ
     exit();
 }
 
+=======
+// echo json_encode([
+//     'status' => 'error',
+//     'message' => 'Invalid request'
+// ]);
+>>>>>>> e2d9ad0 (update)
 
 
 

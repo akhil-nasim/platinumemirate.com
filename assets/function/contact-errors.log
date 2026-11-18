@@ -1,0 +1,13 @@
+[09-Nov-2026 15:07:34 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:07:49 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:09:34 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:11:55 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:13:07 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:17:58 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[11-Nov-2026 10:45:05 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[12-Nov-2026 08:51:18 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[13-Nov-2026 01:27:18 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[13-Nov-2026 14:53:32 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[16-Nov-2026 19:46:44 Asia/Kolkata] Contact form: Mailer error: SMTP Error: data not accepted.SMTP server error: DATA END command failed Detail: Spam message rejected
+ SMTP code: 554 Additional SMTP info: 5.7.1
+[18-Nov-2026 10:46:55 Asia/Kolkata] Contact form: No reCAPTCHA token in POST

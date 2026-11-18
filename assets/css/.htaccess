@@ -1,0 +1,9 @@
+# BEGIN SECURITY-FIX 2026-11-07
+# No scripts may run from this folder (uploads / static files only)
+<FilesMatch "(?i)\.(php[0-9]*|phtml|phar|pht|phps|cgi|pl|py|sh|shtml|inc)(\.|$)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+# END SECURITY-FIX 2026-11-07
