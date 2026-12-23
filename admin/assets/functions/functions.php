@@ -3,6 +3,12 @@
 ini_set('memory_limit', '-1');
 
 include("../includes/db.php");
+
+// db.php lets this file through so the login form can post here; every other action needs a logged-in admin
+if (!isset($_SESSION["habrix_admin_loggedin"]) && !isset($_POST["login"])) {
+    header("Location: ../../login.php");
+    exit();
+}
 date_default_timezone_set('Asia/Dubai');
 
 
