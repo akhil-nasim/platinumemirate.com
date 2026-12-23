@@ -6,7 +6,7 @@
                 <div class="col-lg-6  border-end">
                    <div class="footer-logo-div py-3 py-lg-4">
                           <div class="">
-                            <img src="https://platinumemirate.com/assets/img/logo/Logo-Platinum.svg?v=3.2" alt="<?php echo fixed_alt('footer_logo_platinum') ?>" class="footer-logo">
+                            <img src="https://platinumemirate.com/assets/img/logo/Logo-Platinum.svg?v=3.2" alt="Platinum Interiors LLC" class="footer-logo">
                          </div>
                    
                         <div class="footer-social-div">
@@ -91,7 +91,7 @@
               <div class="col-lg-6 ">
                    <div class="footer-logo-div py-3 py-lg-4">
                           <div class="">
-                        <img src="https://platinumemirate.com/assets/img/logo/platoplus Logo.svg" alt="<?php echo fixed_alt('footer_logo_platoplus') ?>" class="footer-logo">
+                        <img src="https://platinumemirate.com/assets/img/logo/platoplus Logo.svg" alt="Platoplus Design &amp; Fitout LLC" class="footer-logo">
                          </div>
                    
                         <div class="footer-social-div">

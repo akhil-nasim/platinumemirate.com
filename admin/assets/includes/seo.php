@@ -1,12 +1,9 @@
 <?php
 /**
- * Page-wise SEO and image alt text, shared by the admin panel and the public site.
+ * Page-wise SEO, shared by the admin panel and the public site.
  *
- * tbl_seo        one row per page: "common", a key from seo_pages(), "project:<id>" or "blog:<id>"
- * tbl_image_alt  alt text for the fixed images in seo_fixed_images()
- *
- * Both tables are created the first time an admin opens the SEO or Image Alt page.
- * Until then the public site uses the defaults.
+ * tbl_seo has one row per page: "common", a key from seo_pages(), "project:<id>" or "blog:<id>".
+ * It is created the first time an admin opens the SEO page. Until then the public site uses the defaults.
  */
 
 const SEO_SITE = 'https://platinumemirate.com';
@@ -21,26 +18,6 @@ function seo_pages()
         'service' => ['Service', '/service', 'SERVICES - PLATINUM INTERIORS LLC'],
         'blogs' => ['Blogs', '/blogs', 'BLOGS - PLATINUM INTERIORS LLC'],
         'contact' => ['Contact', '/contact', 'CONTACT US - PLATINUM INTERIORS LLC'],
-    ];
-}
-
-/** Images written into the page templates: key => [page, name, file, default alt] */
-function seo_fixed_images()
-{
-    return [
-        'header_logo' => ['All pages', 'Header logo', 'logo/Logo-Platinum.svg', 'Platinum Interiors LLC'],
-        'footer_logo_platinum' => ['All pages', 'Footer logo - Platinum', 'logo/Logo-Platinum.svg', 'Platinum Interiors LLC'],
-        'footer_logo_platoplus' => ['All pages', 'Footer logo - Platoplus', 'logo/platoplus Logo.svg', 'Platoplus Design & Fitout LLC'],
-        'home_banner_1' => ['Home', 'Banner 1', 'home/Platinum - bnr.jpg.jpeg', 'Custom interiors and joinery by Platinum Interiors LLC'],
-        'home_banner_1_logo' => ['Home', 'Banner 1 logo', 'home/Platinum logo.svg', 'Platinum Interiors LLC'],
-        'home_banner_2' => ['Home', 'Banner 2', 'home/Platinum - bnr-1.jpg.jpeg', 'Turnkey design and fit-out by Platoplus Design & Fitout LLC'],
-        'home_banner_2_logo' => ['Home', 'Banner 2 logo', 'home/Design&Fitout Logo.svg', 'Platoplus Design & Fitout LLC'],
-        'home_years' => ['Home', 'Years of experience', 'home/12 + year.jpg.jpeg', '12+ years of experience'],
-        'home_about' => ['Home', 'About image', 'home/about-img-platinum.png', 'About Platinum Interiors'],
-        'company_banner' => ['Company', 'Banner', 'about/about-banner.jpg', 'About Platinum Interiors LLC'],
-        'company_about' => ['Company', 'About image', 'about/About-img-platinum-2.png', 'Platinum Interiors LLC'],
-        'service_banner' => ['Service', 'Banner', 'home/service-banner-img.jpg', 'Interior design and fit-out services by Platinum Interiors LLC'],
-        'contact_banner' => ['Contact', 'Banner', 'contact/contact-img-platinum.png', 'Contact Platinum Interiors LLC'],
     ];
 }
 
@@ -66,10 +43,6 @@ function seo_install($con)
     if ($run && mysqli_num_rows($run) === 0) {
         mysqli_query($con, "ALTER TABLE tbl_seo ADD COLUMN canonical TEXT NULL AFTER description");
     }
-    mysqli_query($con, "CREATE TABLE IF NOT EXISTS tbl_image_alt (
-        image VARCHAR(50) NOT NULL PRIMARY KEY,
-        alt TEXT NULL
-    ) DEFAULT CHARSET=utf8mb4");
 }
 
 /** A canonical typed by an admin as a full URL: "/path" gets the site's domain, anything that is not a URL gives null */
@@ -153,48 +126,6 @@ function seo_delete($con, $page)
     } catch (mysqli_sql_exception $e) {
         error_log('seo_delete: ' . $e->getMessage());
     }
-}
-
-/** Alt texts saved for the fixed images: key => alt */
-function seo_saved_alts($con)
-{
-    $alts = [];
-    try {
-        $run = mysqli_query($con, 'SELECT image, alt FROM tbl_image_alt');
-        while ($run && $row = mysqli_fetch_assoc($run)) {
-            $alts[$row['image']] = (string) $row['alt'];
-        }
-    } catch (mysqli_sql_exception $e) {
-        error_log('seo_saved_alts: ' . $e->getMessage());
-    }
-    return $alts;
-}
-
-function seo_save_alts($con, $alts)
-{
-    $stmt = $con->prepare('REPLACE INTO tbl_image_alt (image, alt) VALUES (?, ?)');
-    if (!$stmt) {
-        return false;
-    }
-    foreach (array_keys(seo_fixed_images()) as $key) {
-        $alt = isset($alts[$key]) && is_string($alts[$key]) ? trim($alts[$key]) : '';
-        $stmt->bind_param('ss', $key, $alt);
-        if (!$stmt->execute()) {
-            return false;
-        }
-    }
-    return true;
-}
-
-/** Alt of a fixed image, ready to print: the saved text, else the default */
-function fixed_alt($key)
-{
-    global $con;
-    static $saved = null;
-    if ($saved === null) {
-        $saved = seo_saved_alts($con);
-    }
-    return image_alt($saved[$key] ?? '', seo_fixed_images()[$key][3]);
 }
 
 /** Alt of an uploaded image, ready to print: the saved text, else the fallback (usually the item's title) */

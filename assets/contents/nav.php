@@ -8,7 +8,7 @@
         <div class="container nav-container">
                 <div class="row">
                     <div class="col-12 col-md-6">
-                        <a href="https://platinumemirate.com/" class="navbar-brand "><img src="https://platinumemirate.com/assets/img/logo/Logo-Platinum.svg?v=3.1" class="company-logo" alt="<?php echo fixed_alt('header_logo') ?>" /></a>
+                        <a href="https://platinumemirate.com/" class="navbar-brand "><img src="https://platinumemirate.com/assets/img/logo/Logo-Platinum.svg?v=3.1" class="company-logo" alt="Platinum Interiors LLC" /></a>
                     </div>
                     <div class="col-12 col-md-6 d-flex gap-3 align-items-center justify-content-end">
                         <div class="nav-social-div">
@@ -128,7 +128,7 @@
     <div class="navbar-top fixed-top d-block d-lg-none">
         <nav class="navbar navbar-expand-xl">
             <div class="container">
-                <a href="https://platinumemirate.com/" class="navbar-brand"><img src="https://platinumemirate.com/assets/img/logo/Logo-Platinum.svg?v=3.1" class="company-logo" alt="<?php echo fixed_alt('header_logo') ?>" /></a>
+                <a href="https://platinumemirate.com/" class="navbar-brand"><img src="https://platinumemirate.com/assets/img/logo/Logo-Platinum.svg?v=3.1" class="company-logo" alt="Platinum Interiors LLC" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                     aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class=""><i class="bi bi-grip-horizontal"></i></span>

@@ -11,7 +11,7 @@
 <body>
     <?php include 'assets/contents/nav.php' ?>
             <section class="service-banner-section">
-        <img src="https://platinumemirate.com/assets/img/home/service-banner-img.jpg" class="service-banner-image" alt="<?php echo fixed_alt('service_banner') ?>">
+        <img src="https://platinumemirate.com/assets/img/home/service-banner-img.jpg" class="service-banner-image" alt="Interior design and fit-out services by Platinum Interiors LLC">
         <div class="service-banner-head-div">
             <span class="service-sub span-size">OUR SERVICES FOR YOU</span>
             <h1 class="fw-bold mb-0 text-upper head-size">Exceptional designs, tailored to <span class="text-theme">bring your vision to life!</span> </h1>

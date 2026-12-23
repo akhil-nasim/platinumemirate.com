@@ -18,10 +18,10 @@
           <section class="home-section">
        <div class="banner-head-div head-screen">
            
-        <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr.jpg.jpeg?v=2" class="banner-image" alt="<?php echo fixed_alt('home_banner_1') ?>">
+        <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr.jpg.jpeg?v=2" class="banner-image" alt="Custom interiors and joinery by Platinum Interiors LLC">
          <div class="overlay"></div>
               <div class="head">
-               <img src="https://platinumemirate.com/assets/img/home/Platinum logo.svg" class="logo" alt="<?php echo fixed_alt('home_banner_1_logo') ?>">
+               <img src="https://platinumemirate.com/assets/img/home/Platinum logo.svg" class="logo" alt="Platinum Interiors LLC">
                <h1>MAKE EVERY PART OF INTERIOR
                   WORKS <span class="text-theme">EASY HERE!</span></h1>
                   <p class="d-none d-lg-block">Platinum Interiors LLC, established in 2014 in the UAE, provides high- quality custom interiors and joinery, 
@@ -33,10 +33,10 @@
         </div>
         <div class="banner-head-div">
             
-               <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr-1.jpg.jpeg?v=2" class="banner-image" alt="<?php echo fixed_alt('home_banner_2') ?>">
+               <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr-1.jpg.jpeg?v=2" class="banner-image" alt="Turnkey design and fit-out by Platoplus Design &amp; Fitout LLC">
                <div class="overlay"></div>
                  <div class="head">
-               <img src="https://platinumemirate.com/assets/img/home/Design&Fitout Logo.svg" class="logo" alt="<?php echo fixed_alt('home_banner_2_logo') ?>">
+               <img src="https://platinumemirate.com/assets/img/home/Design&Fitout Logo.svg" class="logo" alt="Platoplus Design &amp; Fitout LLC">
                <h1>END-TO-END <span class="text-theme">DESIGN & FIT-OUT</span>
                    EXPERTISE & DELIVERY</h1>
               <p class="d-none d-lg-block">Platoplus Design & Fitout LLC, based in Dubai, specializes in turnkey interior solutions, custom joinery, and complete fit-out works for residential, commercial, and hospitality projects across the UAE.</p>
@@ -54,7 +54,7 @@
                 <div class="row justify-content-center text-center">
                     <div class="col-12 col-xl-8">
                         <div class="home-about-sub">
-                             <img src="https://platinumemirate.com/assets/img/home/12 + year.jpg.jpeg?v=1" class="banner-year" alt="<?php echo fixed_alt('home_years') ?>">
+                             <img src="https://platinumemirate.com/assets/img/home/12 + year.jpg.jpeg?v=1" class="banner-year" alt="12+ years of experience">
                             <h5 class="sub-head">[ABOUT PLATINUM INTERIORS LLC]</h5>
                         </div>
                     </div>
@@ -119,7 +119,7 @@ With a state-of-the-art joinery manufacturing facility in Ajman and operations i
         </div>
             <div class="col-12 mt-2" >
                 <div class="home-about-image  position-relative">
-                    <img src="assets/img/home/about-img-platinum.png?v=2" alt="<?php echo fixed_alt('home_about') ?>">
+                    <img src="assets/img/home/about-img-platinum.png?v=2" alt="About Platinum Interiors">
                     <div class="about-contact-us">
                         <h3 class="text-center text-white fw-bold text-upper">
                             Need Assistance? <br>

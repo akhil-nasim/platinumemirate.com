@@ -11,7 +11,7 @@
 <body>
     <?php include 'assets/contents/nav.php' ?>
     <section class="about-section">
-        <img src="https://platinumemirate.com/assets/img/about/about-banner.jpg?v=2" class="about-banner-image" alt="<?php echo fixed_alt('company_banner') ?>">
+        <img src="https://platinumemirate.com/assets/img/about/about-banner.jpg?v=2" class="about-banner-image" alt="About Platinum Interiors LLC">
         <div class="about-banner-head-div">
             <span class="about-sub span-size">DISCOVER PLATINUM INTERIORS LLC</span>
             <h1 class="fw-bold mb-0 text-upper head-size">Each milestone is a <spa class="text-theme">happy project</spa> of one</h1>
@@ -58,7 +58,7 @@
                     </div>
                     <div class="col-12 col-lg-5 mt-3" data-aos="fade-right">
                         <div class="about-mission-image">
-                            <img src="https://platinumemirate.com/assets/img/about/About-img-platinum-2.png" alt="<?php echo fixed_alt('company_about') ?>">
+                            <img src="https://platinumemirate.com/assets/img/about/About-img-platinum-2.png" alt="Platinum Interiors LLC">
                         </div>
                     </div>
                     <div class="col-12 col-lg-7 mt-3">

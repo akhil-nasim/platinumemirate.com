@@ -963,15 +963,6 @@ if (isset($_POST["update_seo"])) {
     exit();
 }
 
-if (isset($_POST["update_image_alt"])) {
-    require_once("../includes/seo.php");
-    seo_install($con);
-    $alts = isset($_POST["alt"]) && is_array($_POST["alt"]) ? $_POST["alt"] : [];
-    $status = seo_save_alts($con, $alts) ? "success=Image alt updated successfully" : "error=Failed to update image alt!";
-    header("Location: ../../image_alt.php?" . $status);
-    exit();
-}
-
 if (isset($_POST["update_settings"])) {
     $place = mysqli_real_escape_string($con, $_POST["place"]);
     $address = mysqli_real_escape_string($con, $_POST["address"]);
