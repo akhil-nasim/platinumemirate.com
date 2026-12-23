@@ -3,16 +3,15 @@
 
 <head>
 
-    <?php include 'assets/contents/style.php' ?>
+    <?php $seo_page = ['key' => 'company']; include 'assets/contents/style.php' ?>
 
-    <title>COMPANY - PLATINUM INTERIORS LLC</title>
 
 </head>
 
 <body>
     <?php include 'assets/contents/nav.php' ?>
     <section class="about-section">
-        <img src="https://platinumemirate.com/assets/img/about/about-banner.jpg?v=2" class="about-banner-image" alt="">
+        <img src="https://platinumemirate.com/assets/img/about/about-banner.jpg?v=2" class="about-banner-image" alt="<?php echo fixed_alt('company_banner') ?>">
         <div class="about-banner-head-div">
             <span class="about-sub span-size">DISCOVER PLATINUM INTERIORS LLC</span>
             <h1 class="fw-bold mb-0 text-upper head-size">Each milestone is a <spa class="text-theme">happy project</spa> of one</h1>
@@ -59,7 +58,7 @@
                     </div>
                     <div class="col-12 col-lg-5 mt-3" data-aos="fade-right">
                         <div class="about-mission-image">
-                            <img src="https://platinumemirate.com/assets/img/about/About-img-platinum-2.png" alt="">
+                            <img src="https://platinumemirate.com/assets/img/about/About-img-platinum-2.png" alt="<?php echo fixed_alt('company_about') ?>">
                         </div>
                     </div>
                     <div class="col-12 col-lg-7 mt-3">
@@ -101,7 +100,7 @@
                                         <div class="col-3 ">
                                             <div class="bradn-icon-div" >
                                                 <img src="https://platinumemirate.com/assets/img/clients/<?php echo $id ?>/<?php echo $img ?>"
-                                                    alt="">
+                                                    alt="<?php echo image_alt($row["img_alt"], 'Client logo') ?>">
                                             </div>
                                         </div>
                                     <?php } ?>
@@ -315,7 +314,7 @@
                         ?>
                         <div class="col-12 col-md-3 d-width">
                             <div class="team-div">
-                                <img src="https://platinumemirate.com/assets/img/team/<?php echo $id ?>/<?php echo $img ?>" alt="">
+                                <img src="https://platinumemirate.com/assets/img/team/<?php echo $id ?>/<?php echo $img ?>" alt="<?php echo image_alt($row["img_alt"], $title) ?>">
                                 <div class="team-name">
                                     <h5 class="mb-0"><?php echo $title ?></h5>
                                     <small><?php echo $designation ?></small>

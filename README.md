@@ -209,6 +209,19 @@ Update the MySQL credentials in both database configuration files:
 
 ---
 
+### Running Locally with XAMPP
+
+Start Apache and MySQL in XAMPP, then:
+
+```bash
+/Applications/XAMPP/xamppfiles/bin/php .claude/dev-seed.php   # once: creates the "platinum" database with sample content
+.claude/xampp-sync.sh                                         # after every edit: copies the project into htdocs
+```
+
+Open `http://localhost/platinumemirate.com/`. The local admin login is noted in `.claude/dev-seed.php`.
+
+---
+
 ### PHP Runtime Configuration
 
 Because the portfolio and project managers support uploading high-resolution media galleries in batches, PHP must be configured with adequate upload and memory allowances.
@@ -261,6 +274,8 @@ The application utilizes the following primary MySQL tables:
 | `tbl_carousels` | Banner slider images and headlines for desktop and mobile displays. |
 | `tbl_contact` | Customer inquiries submitted through the contact page form. |
 | `tbl_product_enquiry` | Product-specific inquiry submissions. |
+| `tbl_seo` | Page-wise SEO (title, description, keywords, header/bottom tags). Created automatically by Admin → SEO. |
+| `tbl_image_alt` | Alt text for the fixed images. Created automatically by Admin → Image Alt. |
 | `tbl_login_attempt` | Security log for tracking admin authentication attempts and lockout thresholds. |
 
 ---

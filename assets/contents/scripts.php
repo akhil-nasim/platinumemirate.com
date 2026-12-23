@@ -37,3 +37,5 @@ AOS.init();
         }
 $('#current_year').text(new Date().getFullYear());
 </script>
+
+<?php echo $seo['bottom_tags'] ?>

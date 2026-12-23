@@ -101,7 +101,7 @@ include("assets/includes/db.php");
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label" for="image">Alt :</label>
-                                            <input type="text" class="form-control form-control-sm" name='cover_alt' value="<?php echo $cover_alt ?>">
+                                            <input type="text" class="form-control form-control-sm" name='cover_alt' value="<?php echo htmlspecialchars((string) $cover_alt, ENT_QUOTES, 'UTF-8', false) ?>">
                                         </div>
                                     </div>
 
@@ -168,7 +168,7 @@ include("assets/includes/db.php");
                                                             </div>
                                                             <div class="col-md-6">
                                                                 <label class="form-label" for="image">Alt :</label>
-                                                                <input type="text" class="form-control form-control-sm" name='alt[]' value="<?php echo $ialt ?>">
+                                                                <input type="text" class="form-control form-control-sm" name='alt[]' value="<?php echo htmlspecialchars((string) $ialt, ENT_QUOTES, 'UTF-8', false) ?>">
                                                             </div>
                                                         </div>
                                                     </div>

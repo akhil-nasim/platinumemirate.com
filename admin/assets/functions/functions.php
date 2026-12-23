@@ -249,6 +249,9 @@ if (isset($_POST["delete_project"])) {
     $delete_project = "DELETE FROM tbl_projects WHERE id='$id'";
     mysqli_query($con, $delete_project);
 
+    require_once("../includes/seo.php");
+    seo_delete($con, "project:" . $id);
+
     $project_img_dir = "../../../assets/img/projects/" . $id;
     deleteDirectory($project_img_dir);
     header("Location: ../../projects.php?success=Project deleted successfully");
@@ -819,6 +822,9 @@ if (isset($_POST["delete_blog"])) {
         $deleteRun = mysqli_query($con, $deleteSql);
 
         if ($deleteRun === TRUE) {
+            require_once("../includes/seo.php");
+            seo_delete($con, "blog:" . $pid);
+
             if (is_dir($imageDir)) {
                 $files = glob($imageDir . '/*');
                 foreach ($files as $file) {
@@ -921,6 +927,36 @@ if (isset($_POST["update_blog"])) {
         error_log("Blog update failed: " . mysqli_error($con));
         header("Location: ../../blogs.php?error=Failed to update blog!");
     }
+}
+
+if (isset($_POST["update_seo"])) {
+    require_once("../includes/seo.php");
+    $page = isset($_POST["page"]) && is_string($_POST["page"]) ? $_POST["page"] : '';
+    if ($page !== 'common' && !isset(seo_pages()[$page]) && !preg_match('/^(project|blog):\d+$/', $page)) {
+        header("Location: ../../seo.php?error=Page not found!");
+        exit();
+    }
+
+    $seo = [];
+    foreach (['title', 'keywords', 'description', 'header_tags', 'bottom_tags'] as $field) {
+        // seo.php sends the HTML fields base64-encoded as <field>_b64
+        $value = isset($_POST[$field . "_b64"]) ? base64_decode((string) $_POST[$field . "_b64"]) : ($_POST[$field] ?? '');
+        $seo[$field] = trim((string) $value);
+    }
+
+    seo_install($con);
+    $status = seo_save($con, $page, $seo) ? "success=SEO updated successfully" : "error=Failed to update SEO!";
+    header("Location: ../../seo.php?page=" . urlencode($page) . "&" . $status);
+    exit();
+}
+
+if (isset($_POST["update_image_alt"])) {
+    require_once("../includes/seo.php");
+    seo_install($con);
+    $alts = isset($_POST["alt"]) && is_array($_POST["alt"]) ? $_POST["alt"] : [];
+    $status = seo_save_alts($con, $alts) ? "success=Image alt updated successfully" : "error=Failed to update image alt!";
+    header("Location: ../../image_alt.php?" . $status);
+    exit();
 }
 
 if (isset($_POST["update_settings"])) {
@@ -1145,7 +1181,7 @@ if (isset($_POST['update_client'])) {
     $id = $_POST['id'];
     $m_img = "";
     $old_img = $_POST["old_img"];
-    $alt = $_POST['alt']; 
+    $alt = mysqli_real_escape_string($con, $_POST['alt']);
 
     if ($_FILES['img']['size'] != 0) {
         $m_img = $_FILES["img"]["name"];

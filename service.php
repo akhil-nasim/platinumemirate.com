@@ -3,16 +3,15 @@
 
 <head>
     
-    <?php include 'assets/contents/style.php' ?>
+    <?php $seo_page = ['key' => 'service']; include 'assets/contents/style.php' ?>
 
-    <title>SERVICES - PLATINUM INTERIORS LLC</title>
 
 </head>
 
 <body>
     <?php include 'assets/contents/nav.php' ?>
             <section class="service-banner-section">
-        <img src="https://platinumemirate.com/assets/img/home/service-banner-img.jpg" class="service-banner-image" alt="">
+        <img src="https://platinumemirate.com/assets/img/home/service-banner-img.jpg" class="service-banner-image" alt="<?php echo fixed_alt('service_banner') ?>">
         <div class="service-banner-head-div">
             <span class="service-sub span-size">OUR SERVICES FOR YOU</span>
             <h1 class="fw-bold mb-0 text-upper head-size">Exceptional designs, tailored to <span class="text-theme">bring your vision to life!</span> </h1>
@@ -51,7 +50,7 @@
                 ?>
                     <div class="col-12 col-md-6 col-xxl-3 mt-3"  data-aos="zoom-in">
                         <div class="service-div">
-                            <img src="https://platinumemirate.com/assets/img/services/<?php echo $id ?>/<?php echo $img ?>" alt="">
+                            <img src="https://platinumemirate.com/assets/img/services/<?php echo $id ?>/<?php echo $img ?>" alt="<?php echo image_alt($row["img_alt"], $title) ?>">
                             <h5 class="text-theme"><?php echo $title ?></h5>
                             <p><?php echo $desc ?></p>
                         </div>

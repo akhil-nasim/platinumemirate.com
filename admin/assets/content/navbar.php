@@ -75,6 +75,18 @@
                         <span class="text nav-text">Contacts</span>
                     </a>
                 </li>
+                <li class="nav-link" id="seo-nav">
+                    <a href="seo.php">
+                        <i class="bi bi-search me-2 icon"></i>
+                        <span class="text nav-text">SEO</span>
+                    </a>
+                </li>
+                <li class="nav-link" id="image-alt-nav">
+                    <a href="image_alt.php">
+                        <i class="bi bi-image me-2 icon"></i>
+                        <span class="text nav-text">Image Alt</span>
+                    </a>
+                </li>
                 <li class="nav-link" id="settings-nav">
                     <a href="settings.php">
                         <i class="bi bi-gear me-2 icon"></i>
