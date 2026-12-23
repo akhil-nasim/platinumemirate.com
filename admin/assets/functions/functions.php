@@ -11,6 +11,12 @@ if (!isset($_SESSION["habrix_admin_loggedin"]) && !isset($_POST["login"])) {
 }
 date_default_timezone_set('Asia/Dubai');
 
+// Runs after whichever action below, including those that redirect and exit
+require_once("../includes/sitemap.php");
+if (!isset($_POST["login"])) {
+    register_shutdown_function('sitemap_update', $con);
+}
+
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -961,6 +967,17 @@ if (isset($_POST["update_seo"])) {
         $status = "error=The canonical URL is not valid and was not saved. The other fields were saved.";
     }
     header("Location: ../../seo.php?page=" . urlencode($page) . "&" . $status);
+    exit();
+}
+
+if (isset($_POST["reset_sitemap"])) {
+    try {
+        $count = count(sitemap_sync($con, sitemap_pages($con), true));
+        header("Location: ../../sitemap.php?success=" . urlencode("Sitemap reset successfully with $count pages"));
+    } catch (Throwable $e) {
+        error_log('reset_sitemap: ' . $e->getMessage());
+        header("Location: ../../sitemap.php?error=" . urlencode("Failed to reset the sitemap!"));
+    }
     exit();
 }
 

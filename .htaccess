@@ -20,6 +20,10 @@ RedirectMatch 404 (?i)/\.(git|svn|hg|env|vscode|idea|history|trash|claude)(/|$)
 Options -Indexes
 RewriteEngine On
 
+# Generated files
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
+
 # Remove trailing slashes (except for directories)
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)/$ /$1 [L,R=301]

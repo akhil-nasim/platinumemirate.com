@@ -253,6 +253,10 @@ The root [`.htaccess`](file:///.htaccess) file configures SEO-friendly, clean UR
 | `/blogs` | `blogs.php` | Blog index |
 | `/blog/<slug>` | `blog_view.php?blog=<slug>` | Virtual route for blog posts |
 | `/project/<slug>` | `project_view.php?project=<slug>` | Virtual route for project detail view |
+| `/sitemap.xml` | `sitemap.php` | Generated from the database on request |
+| `/llms.txt` | `llms.php` | Site summary for AI assistants, generated on request |
+
+`robots.txt` is a normal file. A new fixed page must be added to `seo_pages()` in `admin/assets/includes/seo.php` to appear in the sitemap; projects and blogs appear by themselves. **Admin → Sitemap** lists every page and can reset the dates.
 
 ---
 
@@ -275,6 +279,7 @@ The application utilizes the following primary MySQL tables:
 | `tbl_contact` | Customer inquiries submitted through the contact page form. |
 | `tbl_product_enquiry` | Product-specific inquiry submissions. |
 | `tbl_seo` | Page-wise SEO (title, description, keywords, canonical URL, header/bottom tags). Created automatically by Admin → SEO. |
+| `tbl_sitemap` | When each page last changed, for `sitemap.xml`. Created automatically. |
 | `tbl_login_attempt` | Security log for tracking admin authentication attempts and lockout thresholds. |
 
 ---
