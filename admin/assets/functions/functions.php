@@ -268,6 +268,12 @@ if (isset($_POST["update_project"])) {
     $keyword = str_replace(" ", "-", strtolower($title));
     $keyword = str_replace("&", "-", strtolower($keyword));
     $is_keyword = false;
+    // The URL only changes when the title does
+    $old = mysqli_fetch_assoc(mysqli_query($con, "SELECT title, keyword FROM tbl_projects WHERE id='$id'"));
+    if ($old && $old["keyword"] != "" && $old["title"] === $_POST["title"]) {
+        $keyword = mysqli_real_escape_string($con, $old["keyword"]);
+        $is_keyword = true;
+    }
     while ($is_keyword == false) {
         $check_keyword = "SELECT * FROM tbl_projects WHERE keyword='$keyword' AND id != '$id'";
         $run_keyword = mysqli_query($con, $check_keyword);
@@ -834,7 +840,7 @@ if (isset($_POST["delete_blog"])) {
 
 
 if (isset($_POST["update_blog"])) {
-    $id = $_POST["id"];
+    $id = (int) $_POST["id"];
     $title = mysqli_real_escape_string($con, $_POST["title"]);
     $author = mysqli_real_escape_string($con, $_POST["author"]);
     $description = mysqli_real_escape_string($con, $_POST["description"]);
@@ -877,8 +883,14 @@ if (isset($_POST["update_blog"])) {
     $keyword = str_replace(" ", "-", strtolower($title));
     $keyword = str_replace("&", "-", strtolower($keyword));
     $is_keyword = false;
+    // The URL only changes when the title does
+    $old = mysqli_fetch_assoc(mysqli_query($con, "SELECT title, keyword FROM tbl_blogs WHERE id='$id'"));
+    if ($old && $old["keyword"] != "" && $old["title"] === $_POST["title"]) {
+        $keyword = mysqli_real_escape_string($con, $old["keyword"]);
+        $is_keyword = true;
+    }
     while ($is_keyword == false) {
-        $check_keyword = "select * from tbl_blogs where keyword='$keyword'";
+        $check_keyword = "select * from tbl_blogs where keyword='$keyword' AND id != '$id'";
         $run_keyword = mysqli_query($con, $check_keyword);
         $keyword_count = mysqli_num_rows($run_keyword);
         if ($keyword_count === 0) {
