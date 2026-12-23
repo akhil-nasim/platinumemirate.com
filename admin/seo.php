@@ -99,6 +99,11 @@ $seo = seo_get($con, $current);
                                 <input type="text" class="form-control" name="keywords" id="keywords" value="<?php echo seo_e($seo['keywords']) ?>" placeholder="keyword one, keyword two">
                                 <small class="text-muted">Added before the keywords from Settings.</small>
                             </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="canonical">Canonical URL :</label>
+                                <input type="text" class="form-control" name="canonical" id="canonical" value="<?php echo seo_e($seo['canonical']) ?>" placeholder="<?php echo seo_e(seo_url($path)) ?>">
+                                <small class="text-muted">Only fill this if another URL is the main version of this page. Empty is right for most pages.</small>
+                            </div>
                         <?php } ?>
 
                         <div class="mb-3">

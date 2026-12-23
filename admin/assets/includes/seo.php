@@ -57,13 +57,29 @@ function seo_install($con)
         title TEXT NULL,
         keywords TEXT NULL,
         description TEXT NULL,
+        canonical TEXT NULL,
         header_tags MEDIUMTEXT NULL,
         bottom_tags MEDIUMTEXT NULL
     ) DEFAULT CHARSET=utf8mb4");
+    // Tables created before the canonical field existed
+    $run = mysqli_query($con, "SHOW COLUMNS FROM tbl_seo LIKE 'canonical'");
+    if ($run && mysqli_num_rows($run) === 0) {
+        mysqli_query($con, "ALTER TABLE tbl_seo ADD COLUMN canonical TEXT NULL AFTER description");
+    }
     mysqli_query($con, "CREATE TABLE IF NOT EXISTS tbl_image_alt (
         image VARCHAR(50) NOT NULL PRIMARY KEY,
         alt TEXT NULL
     ) DEFAULT CHARSET=utf8mb4");
+}
+
+/** A canonical typed by an admin as a full URL: "/path" gets the site's domain, anything that is not a URL gives null */
+function seo_canonical($url)
+{
+    $url = trim((string) $url);
+    if (preg_match('#^/(?!/)#', $url)) {
+        $url = SEO_SITE . $url;
+    }
+    return $url === '' || preg_match('#^https?://[^\s"\'<>/]+\.[^\s"<>]+$#iu', $url) ? $url : null;
 }
 
 /** Saved SEO for one page; every field is '' when nothing is saved */
@@ -71,7 +87,7 @@ function seo_get($con, $page)
 {
     $row = null;
     try {
-        $stmt = $con->prepare('SELECT title, keywords, description, header_tags, bottom_tags FROM tbl_seo WHERE page = ?');
+        $stmt = $con->prepare('SELECT * FROM tbl_seo WHERE page = ?');
         if ($stmt) {
             $stmt->bind_param('s', $page);
             $stmt->execute();
@@ -81,16 +97,20 @@ function seo_get($con, $page)
     } catch (mysqli_sql_exception $e) {
         error_log('seo_get: ' . $e->getMessage());
     }
-    return array_map('strval', $row ?: ['title' => '', 'keywords' => '', 'description' => '', 'header_tags' => '', 'bottom_tags' => '']);
+    $seo = [];
+    foreach (['title', 'keywords', 'description', 'canonical', 'header_tags', 'bottom_tags'] as $field) {
+        $seo[$field] = (string) ($row[$field] ?? '');
+    }
+    return $seo;
 }
 
 function seo_save($con, $page, $seo)
 {
-    $stmt = $con->prepare('REPLACE INTO tbl_seo (page, title, keywords, description, header_tags, bottom_tags) VALUES (?, ?, ?, ?, ?, ?)');
+    $stmt = $con->prepare('REPLACE INTO tbl_seo (page, title, keywords, description, canonical, header_tags, bottom_tags) VALUES (?, ?, ?, ?, ?, ?, ?)');
     if (!$stmt) {
         return false;
     }
-    $stmt->bind_param('ssssss', $page, $seo['title'], $seo['keywords'], $seo['description'], $seo['header_tags'], $seo['bottom_tags']);
+    $stmt->bind_param('sssssss', $page, $seo['title'], $seo['keywords'], $seo['description'], $seo['canonical'], $seo['header_tags'], $seo['bottom_tags']);
     return $stmt->execute();
 }
 
@@ -110,8 +130,10 @@ function seo_save_fields($con, $page)
         foreach (['title', 'description', 'keywords'] as $field) {
             $seo[$field] = trim((string) $_POST['seo_' . $field]);
         }
+        $canonical = seo_canonical($_POST['seo_canonical'] ?? $old['canonical']);
+        $seo['canonical'] = $canonical ?? $old['canonical'];
         if ($seo === $old || seo_save($con, $page, $seo)) {
-            return '';
+            return $canonical === null ? ', but the canonical URL is not valid and was not saved' : '';
         }
     } catch (mysqli_sql_exception $e) {
         error_log('seo_save_fields: ' . $e->getMessage());
@@ -229,7 +251,7 @@ function seo_build($con, $seo_page, $global_keywords, $global_description)
         'title' => $first($saved['title'], $seo_page['title'] ?? '', $fixed[2]),
         'description' => $first($saved['description'], seo_excerpt($seo_page['description'] ?? ''), $global_description),
         'keywords' => implode(', ', array_filter(array_map('trim', [$saved['keywords'], (string) $global_keywords]), 'strlen')),
-        'url' => seo_url($seo_page['path'] ?? $fixed[1]),
+        'url' => $first($saved['canonical'], seo_url($seo_page['path'] ?? $fixed[1])),
         'image' => seo_url($seo_page['image'] ?? '/assets/img/Web_Cover_Platinum.jpg'),
         'type' => strpos($key, 'blog:') === 0 ? 'article' : 'website',
         'noindex' => !empty($seo_page['noindex']),

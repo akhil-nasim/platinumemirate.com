@@ -946,14 +946,19 @@ if (isset($_POST["update_seo"])) {
     }
 
     $seo = [];
-    foreach (['title', 'keywords', 'description', 'header_tags', 'bottom_tags'] as $field) {
+    foreach (['title', 'keywords', 'description', 'canonical', 'header_tags', 'bottom_tags'] as $field) {
         // seo.php sends the HTML fields base64-encoded as <field>_b64
         $value = isset($_POST[$field . "_b64"]) ? base64_decode((string) $_POST[$field . "_b64"]) : ($_POST[$field] ?? '');
         $seo[$field] = trim((string) $value);
     }
 
     seo_install($con);
+    $canonical = seo_canonical($seo['canonical']);
+    $seo['canonical'] = $canonical ?? seo_get($con, $page)['canonical'];
     $status = seo_save($con, $page, $seo) ? "success=SEO updated successfully" : "error=Failed to update SEO!";
+    if ($canonical === null) {
+        $status = "error=The canonical URL is not valid and was not saved. The other fields were saved.";
+    }
     header("Location: ../../seo.php?page=" . urlencode($page) . "&" . $status);
     exit();
 }

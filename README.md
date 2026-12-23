@@ -274,7 +274,7 @@ The application utilizes the following primary MySQL tables:
 | `tbl_carousels` | Banner slider images and headlines for desktop and mobile displays. |
 | `tbl_contact` | Customer inquiries submitted through the contact page form. |
 | `tbl_product_enquiry` | Product-specific inquiry submissions. |
-| `tbl_seo` | Page-wise SEO (title, description, keywords, header/bottom tags). Created automatically by Admin → SEO. |
+| `tbl_seo` | Page-wise SEO (title, description, keywords, canonical URL, header/bottom tags). Created automatically by Admin → SEO. |
 | `tbl_image_alt` | Alt text for the fixed images. Created automatically by Admin → Image Alt. |
 | `tbl_login_attempt` | Security log for tracking admin authentication attempts and lockout thresholds. |
 

@@ -21,9 +21,14 @@ $seo_fields = seo_get($con, $seo_key ?? '');
         <label class="form-label" for="seo_description">Meta Description : <small class="text-muted" data-seo-count="seo_description" data-best="160"></small></label>
         <textarea class="form-control form-control-sm" rows="3" name="seo_description" id="seo_description" placeholder="Enter Meta Description"><?php echo seo_e($seo_fields['description']) ?></textarea>
     </div>
-    <div>
+    <div class="mb-3">
         <label class="form-label" for="seo_keywords">Meta Keywords :</label>
         <input type="text" class="form-control form-control-sm" name="seo_keywords" id="seo_keywords" value="<?php echo seo_e($seo_fields['keywords']) ?>" placeholder="keyword one, keyword two">
+    </div>
+    <div>
+        <label class="form-label" for="seo_canonical">Canonical URL :</label>
+        <input type="text" class="form-control form-control-sm" name="seo_canonical" id="seo_canonical" value="<?php echo seo_e($seo_fields['canonical']) ?>" placeholder="Empty uses this page's own URL">
+        <small class="text-muted">Only fill this if another URL is the main version of this page.</small>
     </div>
 </div>
 <script>
