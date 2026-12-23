@@ -125,6 +125,9 @@ include("assets/includes/db.php");
                             <label class="form-label" for="title">Long Description :</label>
                             <div id="editor0"></div>
                         </div>
+                        <div id="alt-input-container" class="alt-input-container"></div>
+
+                        <?php $seo_key = "blog:" . $id; include("assets/content/seo_fields.php") ?>
                         <div class="mb-3">
                             <input type="hidden" name="old_cover_img" value="<?php echo $cover_img ?>">
                             <input type="hidden" name="old_view_img" value="<?php echo $view_img ?>">

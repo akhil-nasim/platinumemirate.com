@@ -186,6 +186,7 @@ include("assets/includes/db.php");
 
                         <input type="hidden" value="<?php echo $id ?>" name="id">
                         <input type="hidden" value="<?php echo $cover_img ?>" name="old_cover">
+                        <?php $seo_key = "project:" . $id; include("assets/content/seo_fields.php") ?>
                         <button type="submit" class="btn btn-success float-end w-100" id="submit" name="update_project" style="background-color:#fbb13b; border:none;">SUBMIT</button>
                     </div>
                 </div>

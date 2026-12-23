@@ -94,6 +94,31 @@ function seo_save($con, $page, $seo)
     return $stmt->execute();
 }
 
+/**
+ * Save the SEO fields of a blog or project form (seo_fields.php), keeping its header and bottom tags.
+ * Returns '' or a note for the result message.
+ */
+function seo_save_fields($con, $page)
+{
+    if (!isset($_POST['seo_title'], $_POST['seo_description'], $_POST['seo_keywords'])) {
+        return '';
+    }
+    try {
+        seo_install($con);
+        $old = seo_get($con, $page);
+        $seo = $old;
+        foreach (['title', 'description', 'keywords'] as $field) {
+            $seo[$field] = trim((string) $_POST['seo_' . $field]);
+        }
+        if ($seo === $old || seo_save($con, $page, $seo)) {
+            return '';
+        }
+    } catch (mysqli_sql_exception $e) {
+        error_log('seo_save_fields: ' . $e->getMessage());
+    }
+    return ', but its SEO could not be saved';
+}
+
 /** Remove the SEO of a deleted project or blog */
 function seo_delete($con, $page)
 {

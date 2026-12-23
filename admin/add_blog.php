@@ -109,6 +109,8 @@ include("assets/includes/db.php");
 
                         <div id="alt-input-container" class="alt-input-container"></div>
 
+                        <?php include("assets/content/seo_fields.php") ?>
+
                         <div class="mb-3">
                             <input type="hidden" name="long_description" id="long_description">
                             <button type="submit" class="btn btn-success float-end w-100" name="add_blog" style="background-color:#fbb13b; border:none;">SUBMIT</button>

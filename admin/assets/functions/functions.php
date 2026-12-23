@@ -231,7 +231,9 @@ if (isset($_POST["add_project"])) {
             }
         }
 
-        header("Location: ../../projects.php?success=Project added successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "project:" . $pid);
+        header("Location: ../../projects.php?success=Project added successfully" . $seo_note);
         exit();
     } else {
         header("Location: ../../add_project.php?error=Failed to add Project: " . urlencode(mysqli_error($con)));
@@ -367,7 +369,9 @@ if (isset($_POST["update_project"])) {
             }
         }
 
-        header("Location: ../../projects.php?success=Project Updated Successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "project:" . $id);
+        header("Location: ../../projects.php?success=Project Updated Successfully" . $seo_note);
         exit();
     } else {
         header("Location: ../../projects.php?error=Failed to Update Project!");
@@ -801,7 +805,9 @@ if (isset($_POST["add_blog"])) {
             compress($view_tmp, $to, 50);
         }
 
-        header("Location: ../../blogs.php?success=Blog added successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "blog:" . $pid);
+        header("Location: ../../blogs.php?success=Blog added successfully" . $seo_note);
     } else {
         header("Location: ../../blogs.php?error=Failed to add blog!");
     }
@@ -922,7 +928,9 @@ if (isset($_POST["update_blog"])) {
     $run = mysqli_query($con, $sql);
 
     if ($run === TRUE) {
-        header("Location: ../../blogs.php?success=Blog updated successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "blog:" . $id);
+        header("Location: ../../blogs.php?success=Blog updated successfully" . $seo_note);
     } else {
         error_log("Blog update failed: " . mysqli_error($con));
         header("Location: ../../blogs.php?error=Failed to update blog!");
