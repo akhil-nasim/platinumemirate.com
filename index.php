@@ -4,9 +4,8 @@
 
 <head>
 
-    <?php include 'assets/contents/style.php' ?>
+    <?php $seo_page = ['key' => 'home']; include 'assets/contents/style.php' ?>
 
-    <title>PLATINUM INTERIORS LLC</title>
     
 </head>
 
@@ -19,10 +18,10 @@
           <section class="home-section">
        <div class="banner-head-div head-screen">
            
-        <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr.jpg.jpeg?v=2" class="banner-image" alt="banner image">
+        <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr.jpg.jpeg?v=2" class="banner-image" alt="Custom interiors and joinery by Platinum Interiors LLC">
          <div class="overlay"></div>
               <div class="head">
-               <img src="https://platinumemirate.com/assets/img/home/Platinum logo.svg" class="logo" alt="logo">
+               <img src="https://platinumemirate.com/assets/img/home/Platinum logo.svg" class="logo" alt="Platinum Interiors LLC">
                <h1>MAKE EVERY PART OF INTERIOR
                   WORKS <span class="text-theme">EASY HERE!</span></h1>
                   <p class="d-none d-lg-block">Platinum Interiors LLC, established in 2014 in the UAE, provides high- quality custom interiors and joinery, 
@@ -34,10 +33,10 @@
         </div>
         <div class="banner-head-div">
             
-               <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr-1.jpg.jpeg?v=2" class="banner-image" alt="banner image">
+               <img src="https://platinumemirate.com/assets/img/home/Platinum - bnr-1.jpg.jpeg?v=2" class="banner-image" alt="Turnkey design and fit-out by Platoplus Design &amp; Fitout LLC">
                <div class="overlay"></div>
                  <div class="head">
-               <img src="https://platinumemirate.com/assets/img/home/Design&Fitout Logo.svg" class="logo" alt="logo">
+               <img src="https://platinumemirate.com/assets/img/home/Design&Fitout Logo.svg" class="logo" alt="Platoplus Design &amp; Fitout LLC">
                <h1>END-TO-END <span class="text-theme">DESIGN & FIT-OUT</span>
                    EXPERTISE & DELIVERY</h1>
               <p class="d-none d-lg-block">Platoplus Design & Fitout LLC, based in Dubai, specializes in turnkey interior solutions, custom joinery, and complete fit-out works for residential, commercial, and hospitality projects across the UAE.</p>
@@ -55,7 +54,7 @@
                 <div class="row justify-content-center text-center">
                     <div class="col-12 col-xl-8">
                         <div class="home-about-sub">
-                             <img src="https://platinumemirate.com/assets/img/home/12 + year.jpg.jpeg?v=1" class="banner-year" alt="">
+                             <img src="https://platinumemirate.com/assets/img/home/12 + year.jpg.jpeg?v=1" class="banner-year" alt="12+ years of experience">
                             <h5 class="sub-head">[ABOUT PLATINUM INTERIORS LLC]</h5>
                         </div>
                     </div>
@@ -182,7 +181,7 @@ With a state-of-the-art joinery manufacturing facility in Ajman and operations i
                             <div class="col-12 col-md-6 col-xxl-3 mt-3 mt-xxl-0" data-aos="zoom-out-down">
                                 <div class="home-service-div">
                                     <div class="home-service-sub-div">
-                                        <img src="https://platinumemirate.com/assets/img/services/<?php echo $id ?>/<?php echo $img ?>" alt="">
+                                        <img src="https://platinumemirate.com/assets/img/services/<?php echo $id ?>/<?php echo $img ?>" alt="<?php echo image_alt($row["img_alt"], $title) ?>">
                                     </div>
                                     <h5><?php echo $title ?></h5>
                                     <p><?php echo $desc ?></p>
@@ -270,7 +269,7 @@ With a state-of-the-art joinery manufacturing facility in Ajman and operations i
                                             ?>
                                             <div class="col-12 col-md-6 mt-3">
                                                 <div class="project-image">
-                                                    <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>" alt="" loading="lazy">
+                                                    <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>" alt="<?php echo image_alt($ialt, $title) ?>" loading="lazy">
                                                 </div>
                                             </div>
                                             <?php } ?>
@@ -348,7 +347,7 @@ With a state-of-the-art joinery manufacturing facility in Ajman and operations i
                                             <div class="home-blog-image-div">
                                                 <div>
                                                     <img src="https://platinumemirate.com/assets/img/blogs/<?php echo $id ?>/cover/<?php echo $img ?>"
-                                                        class="home-blog-image" alt="">
+                                                        class="home-blog-image" alt="<?php echo image_alt($row["cover_alt"], $title) ?>">
                                                         
                                                 </div>
                                                 
@@ -422,7 +421,7 @@ With a state-of-the-art joinery manufacturing facility in Ajman and operations i
                         ?>
                         <div class="col-12 col-md-3 mt-4 d-width">
                             <div class="testimonial-div">
-                                <img src="<?php echo $img ?>" class="testimonial-image" alt="">
+                                <img src="<?php echo $img ?>" class="testimonial-image" alt="<?php echo image_alt($alt1, $name) ?>">
                                 <p><?php echo $description ?></p>
 
                                 <div class="testimonial-name-div">

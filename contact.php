@@ -6,16 +6,15 @@
 
 <head>
     
-    <?php include 'assets/contents/style.php' ?>
+    <?php $seo_page = ['key' => 'contact']; include 'assets/contents/style.php' ?>
     
 
-    <title>CONTACT US - PLATINUM INTERIORS LLC</title>
 </head>
 
 <body>
     <?php include 'assets/contents/nav.php' ?>
     <section class="contact-section">
-        <img src="assets/img/contact/contact-img-platinum.png?v=2" class="contact-banner-image" alt="">
+        <img src="assets/img/contact/contact-img-platinum.png?v=2" class="contact-banner-image" alt="Contact Platinum Interiors LLC">
         <div class="contact-banner-head">
             <span data-aos="fade-down" class="span-size">GET IN TOUCH WITH PLATINUM INTERIORS LLC</span>
             <h1 data-aos="fade-right" class="fw-bold mb-0 text-upper head-size">

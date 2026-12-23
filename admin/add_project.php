@@ -161,6 +161,7 @@ include("assets/includes/db.php");
                             </div>
                         </div>
 
+                        <?php include("assets/content/seo_fields.php") ?>
                         <button type="submit" class="btn btn-success float-end w-100" id="submit" name="add_project" style="background-color:#fbb13b; border:none;">SUBMIT</button>
                     </div>
                 </div>

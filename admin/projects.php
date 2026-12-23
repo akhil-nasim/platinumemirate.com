@@ -92,6 +92,7 @@ require_once 'assets/includes/db.php';
                                                 <input type="hidden" name="id" value="<?php echo $id ?>">
                                                 <button type="submit" name="update_project" class="btn btn-primary btn-sm" onclick="return confirm('Are you sure to update?');">Update</button>
                                             </form>
+                                            <a href="seo.php?page=project:<?php echo $id ?>" class="btn btn-secondary btn-sm me-1">SEO</a>
                                             <form method="post" action="assets/functions/functions.php">
                                                 <input type="hidden" name="id" value="<?php echo $id ?>">
                                                 <button type="submit" name="delete_project" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure to delete?');" style="background-color: #ac0404; border: 0;">Delete</button>

@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+include_once 'assets/includes/db.php';
 
-<head>
-    
-    <?php include 'assets/contents/style.php' ?>
-   
-   <?php
+$seo_page = ['title' => 'Blog not found - PLATINUM INTERIORS LLC', 'noindex' => true];
+$blog_found = false;
 
 if (isset($_GET['blog'])) {
 
@@ -33,20 +30,42 @@ if (isset($_GET['blog'])) {
         $blog_date = htmlspecialchars($row["date"], ENT_QUOTES, 'UTF-8');
         $keyword = htmlspecialchars($row["keyword"], ENT_QUOTES, 'UTF-8');
 
-    } else {
-        echo "Blog not found.";
+        $blog_found = true;
+        $seo_page = [
+            'key' => 'blog:' . $row["id"],
+            'path' => '/blog/' . $row["keyword"],
+            'title' => $row["title"] . ' - PLATINUM INTERIORS LLC',
+            'description' => $row["short_desc"],
+            'image' => '/assets/img/blogs/' . $row["id"] . '/cover/' . $row["cover_img"],
+        ];
     }
 
     $stmt->close();
 }
 
+if (!$blog_found) {
+    http_response_code(404);
+}
 ?>
-    <title><?php echo $title ?> - PLATINUM INTERIORS LLC</title>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    <?php include 'assets/contents/style.php' ?>
+   
 
 </head>
 
 <body>
     <?php include 'assets/contents/nav.php' ?>
+    <?php if (!$blog_found) { ?>
+    <div class="row justify-content-center align-items-center p-2 m-0" style="height: 80vh;">
+        <div class="text-center not-found">
+            <span class="text-theme">Blog Not Found</span>
+        </div>
+    </div>
+    <?php } else { ?>
     <section class="blog-view-section">
         <div class="container p-top">
             <div class="d-padding">
@@ -71,12 +90,12 @@ if (isset($_GET['blog'])) {
                                 <i class="bi bi-dot"></i>
                                 <p class="mb-0"><?php echo $author ?></p>
                             </div>
-                            <a data-aos="zoom-in" href="https://www.addtoany.com/share#url=https://platinumemirate.com/blog/<?php echo $keyword ?>&title=*<?php echo strip_tags($title) ?>*%0a%0a<?php echo strip_tags($short_desc) ?>%0a%0aRead More👇%0a%0a" target="_blank"><img src="https://platinumemirate.com/assets/img/blog/share.png" alt=""></a>
+                            <a data-aos="zoom-in" href="https://www.addtoany.com/share#url=https://platinumemirate.com/blog/<?php echo $keyword ?>&title=*<?php echo strip_tags($title) ?>*%0a%0a<?php echo strip_tags($short_desc) ?>%0a%0aRead More👇%0a%0a" target="_blank"><img src="https://platinumemirate.com/assets/img/blog/share.png" alt="Share"></a>
                         </div>
                     </div>
                     <div class="col-12 mt-3">
                         <div class="blog-view-image" data-aos="flip-up">
-                            <img src="https://platinumemirate.com/assets/img/blogs/<?php echo $id ?>/<?php echo $view_img ?>" alt="">
+                            <img src="https://platinumemirate.com/assets/img/blogs/<?php echo $id ?>/<?php echo $view_img ?>" alt="<?php echo image_alt($view_alt, $title) ?>">
                         </div>
                     </div>
                     <div class="col-12 mt-3">
@@ -90,6 +109,7 @@ if (isset($_GET['blog'])) {
         </div>
 
     </section>
+    <?php } ?>
 
     <?php include 'assets/contents/footer.php' ?>
     <?php include 'assets/contents/scripts.php' ?>

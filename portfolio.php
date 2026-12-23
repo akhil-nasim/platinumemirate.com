@@ -3,9 +3,8 @@
 
 <head>
     
-    <?php include 'assets/contents/style.php' ?>
+    <?php $seo_page = ['key' => 'portfolio']; include 'assets/contents/style.php' ?>
 
-    <title>PORTFOLIO - PLATINUM INTERIORS LLC</title>
 
 </head>
 
@@ -65,7 +64,7 @@
                                             ?>
                                             <div class="col-12 col-md-6 mt-3">
                                                 <div class="project-image">
-                                                    <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>" alt="" loading="lazy">
+                                                    <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>" alt="<?php echo image_alt($ialt, $title) ?>" loading="lazy">
                                                 </div>
                                             </div>
                                             <?php } ?>

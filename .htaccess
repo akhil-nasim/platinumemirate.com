@@ -1,6 +1,6 @@
 # BEGIN SECURITY-FIX 2026-11-07
 # Hide version control, editor and environment folders/files
-RedirectMatch 404 (?i)/\.(git|svn|hg|env|vscode|idea|history|trash)(/|$)
+RedirectMatch 404 (?i)/\.(git|svn|hg|env|vscode|idea|history|trash|claude)(/|$)
 # Block database dumps, backups, archives, logs, keys and config files
 <FilesMatch "(?i)(\.(sql|sqlite|db|bak|backup|old|orig|save|swp|log|env|ini|lock|zip|tar|gz|tgz|rar|7z|php[0-9]+|php\.[a-z0-9]+)$|^(error_log|composer\.json|package\.json|credentials\.json|client_secret.*\.json|.*-[0-9a-f]{12}\.json|\.htaccess.*|\.user\.ini|nano\.save)$)">
     Require all denied

@@ -88,7 +88,7 @@ include("assets/includes/db.php");
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="image">Alt :</label>
-                                        <input type="text" class="form-control form-control-sm" name='alt1' value="<?php echo $alt1 ?>">
+                                        <input type="text" class="form-control form-control-sm" name='alt1' value="<?php echo htmlspecialchars((string) $alt1, ENT_QUOTES, 'UTF-8', false) ?>">
                                     </div>
                                 </div>
 

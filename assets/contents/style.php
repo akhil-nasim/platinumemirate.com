@@ -2,7 +2,8 @@
 <?php
         
        
-        include('assets/includes/db.php');
+        include_once('assets/includes/db.php');
+        require_once __DIR__ . '/../../admin/assets/includes/seo.php';
 
         ini_set('display_errors', '0');
         ini_set('display_startup_errors', '0');
@@ -35,26 +36,34 @@
         $keywords = $row['keywords'];
         $meta_desc = $row['meta_desc'];
 
+        // Pages set $seo_page before including this file (see seo_build)
+        $seo = seo_build($con, $seo_page ?? [], $keywords, $meta_desc);
+
 ?>
 
 
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="description"
-        content="<?php echo $meta_desc ?>" />
-    <meta name="keywords"
-        content="<?php echo $keywords ?>" />
+    <title><?php echo seo_e($seo['title']) ?></title>
+    <meta name="description" content="<?php echo seo_e($seo['description']) ?>" />
+    <meta name="keywords" content="<?php echo seo_e($seo['keywords']) ?>" />
     <meta name="author" content="Platinum Interiors LLC" />
-    <meta property="og:url" content="https://platinumemirate.com" />
-    <meta property="og:description"
-        content="<?php echo $meta_desc ?>" />
-        
-    <meta property="og:title" content="Platinum Interiors LLC" />
-    <meta property="og:description" content="<?php echo $meta_desc ?>" />
-    <meta property="og:url" content="https://platinumemirate.com" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://platinumemirate.com/assets/img/Web_Cover_Platinum.jpg" />
+<?php if ($seo['noindex']) { ?>
+    <meta name="robots" content="noindex" />
+<?php } else { ?>
+    <link rel="canonical" href="<?php echo seo_e($seo['url']) ?>" />
+<?php } ?>
+    <meta property="og:site_name" content="Platinum Interiors LLC" />
+    <meta property="og:title" content="<?php echo seo_e($seo['title']) ?>" />
+    <meta property="og:description" content="<?php echo seo_e($seo['description']) ?>" />
+    <meta property="og:url" content="<?php echo seo_e($seo['url']) ?>" />
+    <meta property="og:type" content="<?php echo $seo['type'] ?>" />
+    <meta property="og:image" content="<?php echo seo_e($seo['image']) ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <?php echo $seo['head_tags'] ?>
+
 
         <link rel="icon" type="image/png" href="https://platinumemirate.com/assets/favicon/favicon-48x48.png" sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href="https://platinumemirate.com/assets/favicon/favicon.svg" />

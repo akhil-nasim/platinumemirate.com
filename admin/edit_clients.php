@@ -93,13 +93,13 @@ include("assets/includes/db.php");
                                                 type="button" onclick="removeImage(this,'image')">Remove</button>
                                         </div>
                                         <div class="col-md-4 text-end">
-                                            <img src="../assets/img/clients/<?php echo $img ?>" width="50"
+                                            <img src="../assets/img/clients/<?php echo $id ?>/<?php echo $img ?>" width="50"
                                                 class="float-end">
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label" for="image">Alt :</label>
                                             <input type="text" class="form-control form-control-sm"
-                                                value="<?php echo $img_alt ?>" name='alt'>
+                                                value="<?php echo htmlspecialchars((string) $img_alt, ENT_QUOTES, 'UTF-8', false) ?>" name='alt'>
                                         </div>
                                     </div>
 

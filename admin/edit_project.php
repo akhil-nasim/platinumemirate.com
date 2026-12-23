@@ -101,7 +101,7 @@ include("assets/includes/db.php");
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label" for="image">Alt :</label>
-                                            <input type="text" class="form-control form-control-sm" name='cover_alt' value="<?php echo $cover_alt ?>">
+                                            <input type="text" class="form-control form-control-sm" name='cover_alt' value="<?php echo htmlspecialchars((string) $cover_alt, ENT_QUOTES, 'UTF-8', false) ?>">
                                         </div>
                                     </div>
 
@@ -168,7 +168,7 @@ include("assets/includes/db.php");
                                                             </div>
                                                             <div class="col-md-6">
                                                                 <label class="form-label" for="image">Alt :</label>
-                                                                <input type="text" class="form-control form-control-sm" name='alt[]' value="<?php echo $ialt ?>">
+                                                                <input type="text" class="form-control form-control-sm" name='alt[]' value="<?php echo htmlspecialchars((string) $ialt, ENT_QUOTES, 'UTF-8', false) ?>">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -186,6 +186,7 @@ include("assets/includes/db.php");
 
                         <input type="hidden" value="<?php echo $id ?>" name="id">
                         <input type="hidden" value="<?php echo $cover_img ?>" name="old_cover">
+                        <?php $seo_key = "project:" . $id; include("assets/content/seo_fields.php") ?>
                         <button type="submit" class="btn btn-success float-end w-100" id="submit" name="update_project" style="background-color:#fbb13b; border:none;">SUBMIT</button>
                     </div>
                 </div>

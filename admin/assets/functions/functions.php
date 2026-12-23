@@ -3,6 +3,12 @@
 ini_set('memory_limit', '-1');
 
 include("../includes/db.php");
+
+// db.php lets this file through so the login form can post here; every other action needs a logged-in admin
+if (!isset($_SESSION["habrix_admin_loggedin"]) && !isset($_POST["login"])) {
+    header("Location: ../../login.php");
+    exit();
+}
 date_default_timezone_set('Asia/Dubai');
 
 
@@ -225,7 +231,9 @@ if (isset($_POST["add_project"])) {
             }
         }
 
-        header("Location: ../../projects.php?success=Project added successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "project:" . $pid);
+        header("Location: ../../projects.php?success=Project added successfully" . $seo_note);
         exit();
     } else {
         header("Location: ../../add_project.php?error=Failed to add Project: " . urlencode(mysqli_error($con)));
@@ -242,6 +250,9 @@ if (isset($_POST["delete_project"])) {
 
     $delete_project = "DELETE FROM tbl_projects WHERE id='$id'";
     mysqli_query($con, $delete_project);
+
+    require_once("../includes/seo.php");
+    seo_delete($con, "project:" . $id);
 
     $project_img_dir = "../../../assets/img/projects/" . $id;
     deleteDirectory($project_img_dir);
@@ -262,6 +273,12 @@ if (isset($_POST["update_project"])) {
     $keyword = str_replace(" ", "-", strtolower($title));
     $keyword = str_replace("&", "-", strtolower($keyword));
     $is_keyword = false;
+    // The URL only changes when the title does
+    $old = mysqli_fetch_assoc(mysqli_query($con, "SELECT title, keyword FROM tbl_projects WHERE id='$id'"));
+    if ($old && $old["keyword"] != "" && $old["title"] === $_POST["title"]) {
+        $keyword = mysqli_real_escape_string($con, $old["keyword"]);
+        $is_keyword = true;
+    }
     while ($is_keyword == false) {
         $check_keyword = "SELECT * FROM tbl_projects WHERE keyword='$keyword' AND id != '$id'";
         $run_keyword = mysqli_query($con, $check_keyword);
@@ -352,7 +369,9 @@ if (isset($_POST["update_project"])) {
             }
         }
 
-        header("Location: ../../projects.php?success=Project Updated Successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "project:" . $id);
+        header("Location: ../../projects.php?success=Project Updated Successfully" . $seo_note);
         exit();
     } else {
         header("Location: ../../projects.php?error=Failed to Update Project!");
@@ -786,7 +805,9 @@ if (isset($_POST["add_blog"])) {
             compress($view_tmp, $to, 50);
         }
 
-        header("Location: ../../blogs.php?success=Blog added successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "blog:" . $pid);
+        header("Location: ../../blogs.php?success=Blog added successfully" . $seo_note);
     } else {
         header("Location: ../../blogs.php?error=Failed to add blog!");
     }
@@ -807,6 +828,9 @@ if (isset($_POST["delete_blog"])) {
         $deleteRun = mysqli_query($con, $deleteSql);
 
         if ($deleteRun === TRUE) {
+            require_once("../includes/seo.php");
+            seo_delete($con, "blog:" . $pid);
+
             if (is_dir($imageDir)) {
                 $files = glob($imageDir . '/*');
                 foreach ($files as $file) {
@@ -828,7 +852,7 @@ if (isset($_POST["delete_blog"])) {
 
 
 if (isset($_POST["update_blog"])) {
-    $id = $_POST["id"];
+    $id = (int) $_POST["id"];
     $title = mysqli_real_escape_string($con, $_POST["title"]);
     $author = mysqli_real_escape_string($con, $_POST["author"]);
     $description = mysqli_real_escape_string($con, $_POST["description"]);
@@ -871,8 +895,14 @@ if (isset($_POST["update_blog"])) {
     $keyword = str_replace(" ", "-", strtolower($title));
     $keyword = str_replace("&", "-", strtolower($keyword));
     $is_keyword = false;
+    // The URL only changes when the title does
+    $old = mysqli_fetch_assoc(mysqli_query($con, "SELECT title, keyword FROM tbl_blogs WHERE id='$id'"));
+    if ($old && $old["keyword"] != "" && $old["title"] === $_POST["title"]) {
+        $keyword = mysqli_real_escape_string($con, $old["keyword"]);
+        $is_keyword = true;
+    }
     while ($is_keyword == false) {
-        $check_keyword = "select * from tbl_blogs where keyword='$keyword'";
+        $check_keyword = "select * from tbl_blogs where keyword='$keyword' AND id != '$id'";
         $run_keyword = mysqli_query($con, $check_keyword);
         $keyword_count = mysqli_num_rows($run_keyword);
         if ($keyword_count === 0) {
@@ -898,11 +928,39 @@ if (isset($_POST["update_blog"])) {
     $run = mysqli_query($con, $sql);
 
     if ($run === TRUE) {
-        header("Location: ../../blogs.php?success=Blog updated successfully");
+        require_once("../includes/seo.php");
+        $seo_note = seo_save_fields($con, "blog:" . $id);
+        header("Location: ../../blogs.php?success=Blog updated successfully" . $seo_note);
     } else {
         error_log("Blog update failed: " . mysqli_error($con));
         header("Location: ../../blogs.php?error=Failed to update blog!");
     }
+}
+
+if (isset($_POST["update_seo"])) {
+    require_once("../includes/seo.php");
+    $page = isset($_POST["page"]) && is_string($_POST["page"]) ? $_POST["page"] : '';
+    if ($page !== 'common' && !isset(seo_pages()[$page]) && !preg_match('/^(project|blog):\d+$/', $page)) {
+        header("Location: ../../seo.php?error=Page not found!");
+        exit();
+    }
+
+    $seo = [];
+    foreach (['title', 'keywords', 'description', 'canonical', 'header_tags', 'bottom_tags'] as $field) {
+        // seo.php sends the HTML fields base64-encoded as <field>_b64
+        $value = isset($_POST[$field . "_b64"]) ? base64_decode((string) $_POST[$field . "_b64"]) : ($_POST[$field] ?? '');
+        $seo[$field] = trim((string) $value);
+    }
+
+    seo_install($con);
+    $canonical = seo_canonical($seo['canonical']);
+    $seo['canonical'] = $canonical ?? seo_get($con, $page)['canonical'];
+    $status = seo_save($con, $page, $seo) ? "success=SEO updated successfully" : "error=Failed to update SEO!";
+    if ($canonical === null) {
+        $status = "error=The canonical URL is not valid and was not saved. The other fields were saved.";
+    }
+    header("Location: ../../seo.php?page=" . urlencode($page) . "&" . $status);
+    exit();
 }
 
 if (isset($_POST["update_settings"])) {
@@ -1127,7 +1185,7 @@ if (isset($_POST['update_client'])) {
     $id = $_POST['id'];
     $m_img = "";
     $old_img = $_POST["old_img"];
-    $alt = $_POST['alt']; 
+    $alt = mysqli_real_escape_string($con, $_POST['alt']);
 
     if ($_FILES['img']['size'] != 0) {
         $m_img = $_FILES["img"]["name"];
@@ -1208,6 +1266,11 @@ if (isset($_POST['multi_contact_delete']) && !empty($_POST['selected'])) {
         'message' => 'Contacts deleted successfully'
     ]);
     exit;
+}
+
+// Several actions above redirect without exiting: keep their result instead of reporting an invalid request
+if (preg_grep('/^Location:/i', headers_list())) {
+    exit();
 }
 
 if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {

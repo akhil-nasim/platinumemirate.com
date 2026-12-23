@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+include_once 'assets/includes/db.php';
 
-<head>
-    
-    <?php include 'assets/contents/style.php' ?>
-   <?php
+$seo_page = ['title' => 'Project not found - PLATINUM INTERIORS LLC', 'noindex' => true];
+$project_found = false;
+$category_name = '';
 
 if (isset($_GET['project'])) {
 
@@ -40,15 +39,29 @@ if (isset($_GET['project'])) {
 
         $cat_stmt->close();
 
-    } else {
-        echo "Project not found.";
+        $project_found = true;
+        $seo_page = [
+            'key' => 'project:' . $row["id"],
+            'path' => '/project/' . $row["keyword"],
+            'title' => $row["title"] . ' - PLATINUM INTERIORS LLC',
+            'description' => $row["description"],
+            'image' => '/assets/img/projects/' . $row["id"] . '/' . $row["cover_img"],
+        ];
     }
 
     $stmt->close();
 }
 
+if (!$project_found) {
+    http_response_code(404);
+}
 ?>
-    <title><?php echo $title ?> - PLATINUM INTERIORS LLC</title>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    <?php include 'assets/contents/style.php' ?>
 
     <style>
         .pagination a {
@@ -78,6 +91,13 @@ if (isset($_GET['project'])) {
 
 <body>
     <?php include 'assets/contents/nav.php' ?>
+    <?php if (!$project_found) { ?>
+    <div class="row justify-content-center align-items-center p-2 m-0" style="height: 80vh;">
+        <div class="text-center not-found">
+            <span class="text-theme">Project Not Found</span>
+        </div>
+    </div>
+    <?php } else { ?>
     <section class="project-view-section">
         <div class="container p-top">
             <div class="d-padding">
@@ -107,7 +127,7 @@ if (isset($_GET['project'])) {
 
                         <div class="col-12 col-lg-4">
                             <div class="project-view-image">
-                                <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $cover_img ?>" alt="<?php echo $cover_alt ?>">
+                                <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $cover_img ?>" alt="<?php echo image_alt($cover_alt, $title) ?>">
 
                             </div>
                         </div>
@@ -136,7 +156,7 @@ if (isset($_GET['project'])) {
                                 $ialt = $irow['img_alt'];
                             ?>
                                 <a href="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>">
-                                    <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>?v=2" alt="<?php echo $ialt ?>"  loading="lazy"/>
+                                    <img src="https://platinumemirate.com/assets/img/projects/<?php echo $id ?>/<?php echo $iimg ?>?v=2" alt="<?php echo image_alt($ialt, $title) ?>"  loading="lazy"/>
                                 </a>
                             <?php } ?>
                         </div>
@@ -169,6 +189,7 @@ if (isset($_GET['project'])) {
         </div>
 
     </section>
+    <?php } ?>
 
     
     <?php include 'assets/contents/footer.php' ?>

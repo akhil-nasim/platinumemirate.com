@@ -91,7 +91,7 @@ include("assets/includes/db.php");
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="image">Alt :</label>
-                                        <input type="text" class="form-control form-control-sm" value="<?php echo $cover_alt ?>" name='alt'>
+                                        <input type="text" class="form-control form-control-sm" value="<?php echo htmlspecialchars((string) $cover_alt, ENT_QUOTES, 'UTF-8', false) ?>" name='alt'>
                                     </div>
                                 </div>
 
@@ -107,7 +107,7 @@ include("assets/includes/db.php");
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="image">Alt :</label>
-                                        <input type="text" class="form-control form-control-sm" value="<?php echo $view_alt ?>" name='alt2'>
+                                        <input type="text" class="form-control form-control-sm" value="<?php echo htmlspecialchars((string) $view_alt, ENT_QUOTES, 'UTF-8', false) ?>" name='alt2'>
                                     </div>
                                 </div>
 
@@ -125,6 +125,9 @@ include("assets/includes/db.php");
                             <label class="form-label" for="title">Long Description :</label>
                             <div id="editor0"></div>
                         </div>
+                        <div id="alt-input-container" class="alt-input-container"></div>
+
+                        <?php $seo_key = "blog:" . $id; include("assets/content/seo_fields.php") ?>
                         <div class="mb-3">
                             <input type="hidden" name="old_cover_img" value="<?php echo $cover_img ?>">
                             <input type="hidden" name="old_view_img" value="<?php echo $view_img ?>">

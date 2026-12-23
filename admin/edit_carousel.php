@@ -112,7 +112,7 @@ include("assets/includes/db.php");
                                         <div class="col-md-6">
                                             <label class="form-label" for="image">Alt :</label>
                                             <input type="text" class="form-control form-control-sm"
-                                                value="<?php echo $img_alt ?>" name='alt'>
+                                                value="<?php echo htmlspecialchars((string) $img_alt, ENT_QUOTES, 'UTF-8', false) ?>" name='alt'>
                                         </div>
                                     </div>
 

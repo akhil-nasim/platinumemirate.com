@@ -3,9 +3,8 @@
 
 <head>
 
-    <?php include 'assets/contents/style.php' ?>
+    <?php $seo_page = ['key' => 'blogs']; include 'assets/contents/style.php' ?>
 
-    <title>BLOGS - PLATINUM INTERIORS LLC</title>
 
 </head>
 
@@ -49,7 +48,7 @@
                                 <div class="blog-div">
                                     <a href="https://platinumemirate.com/blog/<?php echo $keyword ?>"><img
                                             src="https://platinumemirate.com/assets/img/blogs/<?php echo $id ?>/cover/<?php echo $img ?>"
-                                            class="blog-image" alt=""></a>
+                                            class="blog-image" alt="<?php echo image_alt($row["cover_alt"], $title) ?>"></a>
 
                                     <div class="blog-contant-div">
                                         <div class="blog-person-div">
@@ -65,7 +64,7 @@
                                             <div class="blog-share-div">
                                                 <!--<span>Cusomization Case Study</span>-->
                                                 <a href="https://www.addtoany.com/share#url=https://platinumemirate.com/blog/<?php echo $keyword ?>&title=*<?php echo strip_tags($title) ?>*%0a%0a<?php echo strip_tags($short_desc) ?>%0a%0aRead More👇%0a%0a"
-                                                    target="_blank"><img src="assets/img/blog/share.png" alt=""></a>
+                                                    target="_blank"><img src="assets/img/blog/share.png" alt="Share"></a>
                                             </div>
                                         </div>
                                         <a href="https://platinumemirate.com/blog/<?php echo $keyword ?>">
@@ -93,7 +92,7 @@
                                 <div class="blog-div-two">
                                     <a href="https://platinumemirate.com/blog/<?php echo $keyword ?>" class="blog-div-two-image">
                                         <img src="https://platinumemirate.com/assets/img/blogs/<?php echo $id ?>/cover/<?php echo $img ?>"
-                                            alt="">
+                                            alt="<?php echo image_alt($row["cover_alt"], $title) ?>">
                                     </a>
                                     <div class="row mt-3">
                                         <div class="col-10">
@@ -122,7 +121,7 @@
                                         <div class="col-2 ps-0 ps-lg-2">
                                             <div class="blog-share-div-two">
                                                 <a href="https://www.addtoany.com/share#url=https://platinumemirate.com/blog/<?php echo $keyword ?>&title=*<?php echo strip_tags($title) ?>*%0a%0a<?php echo strip_tags($short_desc) ?>%0a%0aRead More👇%0a%0a"
-                                                    target="_blank"><img src="assets/img/blog/share.png" alt=""></a>
+                                                    target="_blank"><img src="assets/img/blog/share.png" alt="Share"></a>
                                             </div>
                                         </div>
 
