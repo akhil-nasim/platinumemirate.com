@@ -1264,6 +1264,11 @@ if (isset($_POST['multi_contact_delete']) && !empty($_POST['selected'])) {
     exit;
 }
 
+// Several actions above redirect without exiting: keep their result instead of reporting an invalid request
+if (preg_grep('/^Location:/i', headers_list())) {
+    exit();
+}
+
 if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
     echo json_encode([
         'status' => 'error',
