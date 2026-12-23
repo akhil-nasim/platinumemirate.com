@@ -55,6 +55,25 @@ function seo_canonical($url)
     return $url === '' || preg_match('#^https?://[^\s"\'<>/]+\.[^\s"<>]+$#iu', $url) ? $url : null;
 }
 
+/** Keywords from Settings, used by every page without its own */
+function seo_default_keywords($con)
+{
+    $row = mysqli_fetch_assoc(mysqli_query($con, "SELECT keywords FROM tbl_company WHERE id='1'"));
+    return trim((string) ($row['keywords'] ?? ''));
+}
+
+/**
+ * The forms show defaults as filled-in values. An unchanged default is stored as '' so the page keeps
+ * following it, for example when a new title changes the URL.
+ */
+function seo_unless_default($value, $default)
+{
+    $clean = function ($text) {
+        return trim((string) preg_replace('/\s+/', ' ', (string) $text));
+    };
+    return $clean($value) === $clean($default) ? '' : trim((string) $value);
+}
+
 /** Saved SEO for one page; every field is '' when nothing is saved */
 function seo_get($con, $page)
 {
@@ -103,7 +122,8 @@ function seo_save_fields($con, $page)
         foreach (['title', 'description', 'keywords'] as $field) {
             $seo[$field] = trim((string) $_POST['seo_' . $field]);
         }
-        $canonical = seo_canonical($_POST['seo_canonical'] ?? $old['canonical']);
+        $seo['keywords'] = seo_unless_default($seo['keywords'], seo_default_keywords($con));
+        $canonical = seo_canonical(seo_unless_default($_POST['seo_canonical'] ?? $old['canonical'], $_POST['seo_canonical_default'] ?? ''));
         $seo['canonical'] = $canonical ?? $old['canonical'];
         if ($seo === $old || seo_save($con, $page, $seo)) {
             return $canonical === null ? ', but the canonical URL is not valid and was not saved' : '';
@@ -181,7 +201,7 @@ function seo_build($con, $seo_page, $global_keywords, $global_description)
     return [
         'title' => $first($saved['title'], $seo_page['title'] ?? '', $fixed[2]),
         'description' => $first($saved['description'], seo_excerpt($seo_page['description'] ?? ''), $global_description),
-        'keywords' => implode(', ', array_filter(array_map('trim', [$saved['keywords'], (string) $global_keywords]), 'strlen')),
+        'keywords' => $first($saved['keywords'], $global_keywords),
         'url' => $first($saved['canonical'], seo_url($seo_page['path'] ?? $fixed[1])),
         'image' => seo_url($seo_page['image'] ?? '/assets/img/Web_Cover_Platinum.jpg'),
         'type' => strpos($key, 'blog:') === 0 ? 'article' : 'website',

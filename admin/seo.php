@@ -96,13 +96,14 @@ $seo = seo_get($con, $current);
                             </div>
                             <div class="mb-3">
                                 <label class="form-label" for="keywords">Meta Keywords :</label>
-                                <input type="text" class="form-control" name="keywords" id="keywords" value="<?php echo seo_e($seo['keywords']) ?>" placeholder="keyword one, keyword two">
-                                <small class="text-muted">Added before the keywords from Settings.</small>
+                                <input type="text" class="form-control" name="keywords" id="keywords" value="<?php echo seo_e($seo['keywords'] ?: $company['keywords']) ?>" placeholder="keyword one, keyword two">
+                                <small class="text-muted">Starts with the keywords from Settings. Change them here to use different ones on this page only.</small>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label" for="canonical">Canonical URL :</label>
-                                <input type="text" class="form-control" name="canonical" id="canonical" value="<?php echo seo_e($seo['canonical']) ?>" placeholder="<?php echo seo_e(seo_url($path)) ?>">
-                                <small class="text-muted">Only fill this if another URL is the main version of this page. Empty is right for most pages.</small>
+                                <input type="text" class="form-control" name="canonical" id="canonical" value="<?php echo seo_e($seo['canonical'] ?: seo_url($path)) ?>">
+                                <input type="hidden" name="canonical_default" value="<?php echo seo_e(seo_url($path)) ?>">
+                                <small class="text-muted">This page's own URL is the default and is right for most pages. Change it only if another URL is the main version.</small>
                             </div>
                         <?php } ?>
 
