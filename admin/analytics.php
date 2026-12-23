@@ -1,7 +1,7 @@
 <?php
 require_once 'assets/includes/db.php';
-ini_set('display_startup_errors', 1);
-ini_set('display_errors', 1);
+ini_set('display_startup_errors', '0');
+ini_set('display_errors', '0');
 error_reporting(-1);
 ?>
 
@@ -48,7 +48,7 @@ error_reporting(-1);
                         use Google\Analytics\Data\V1beta\Metric;
                         use Google\Analytics\Data\V1beta\RunReportRequest;
 
-                        putenv('GOOGLE_APPLICATION_CREDENTIALS=credentials.json');
+                        putenv('GOOGLE_APPLICATION_CREDENTIALS=/home/u688626878/shared-libs/google-keys/common.json');
                         $property_id = '468365792';
 
                         $client = new BetaAnalyticsDataClient([

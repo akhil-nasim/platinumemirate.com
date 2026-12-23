@@ -200,7 +200,7 @@
                                          <div class="recap-div">
                                             <!-- Google reCAPTCHA -->
                                             <div class="g-recaptcha"
-                                                data-sitekey="6LflcS8sAAAAAK1GFkP8eKMa3Fk02o2X7QxHRqEj"
+                                                data-sitekey="6LdP2BcuAAAAAE8yDanINqdLlaB-Cka-QJImPSGq"
                                                 data-callback="enableBtn"></div>
                                         </div>
                                 </div>

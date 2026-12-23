@@ -1,0 +1,45 @@
+[09-Nov-2026 15:07:34 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:07:49 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:09:34 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:11:55 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:13:07 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[09-Nov-2026 15:17:58 Asia/Kolkata] Contact form: PHPMailer not found at /home/shared-libs/PHPMailer/src/
+[11-Nov-2026 10:45:05 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[12-Nov-2026 08:51:18 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[13-Nov-2026 01:27:18 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[13-Nov-2026 14:53:32 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[16-Nov-2026 19:46:44 Asia/Kolkata] Contact form: Mailer error: SMTP Error: data not accepted.SMTP server error: DATA END command failed Detail: Spam message rejected
+ SMTP code: 554 Additional SMTP info: 5.7.1
+[18-Nov-2026 10:46:55 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[19-Nov-2026 14:07:49 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[24-Nov-2026 18:22:52 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[24-Nov-2026 18:22:53 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[24-Nov-2026 18:22:54 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[24-Nov-2026 18:22:55 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[24-Nov-2026 18:22:56 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[29-Nov-2026 04:14:37 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[01-Dec-2026 23:42:07 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[02-Dec-2026 20:35:59 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[03-Dec-2026 14:55:37 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[04-Dec-2026 13:53:08 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[05-Dec-2026 12:57:16 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[05-Dec-2026 15:18:03 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[08-Dec-2026 05:12:01 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[11-Dec-2026 01:14:34 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[13-Dec-2026 16:45:05 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[15-Dec-2026 13:31:03 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[15-Dec-2026 22:41:12 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[17-Dec-2026 03:09:35 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[17-Dec-2026 17:30:04 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[17-Dec-2026 22:03:15 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[19-Dec-2026 00:34:40 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[20-Dec-2026 06:20:33 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[20-Dec-2026 14:38:10 Asia/Kolkata] Contact form: reCAPTCHA failed: {
+  "success": false,
+  "error-codes": [
+    "timeout-or-duplicate"
+  ]
+}
+[20-Dec-2026 18:44:03 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[22-Dec-2026 05:58:14 Asia/Kolkata] Contact form: No reCAPTCHA token in POST
+[22-Dec-2026 14:47:41 Asia/Kolkata] Contact form: No reCAPTCHA token in POST

@@ -1,8 +1,8 @@
 <?php
 session_start();
 date_default_timezone_set('Asia/Kolkata'); // Ensure timezone matches backend
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
 error_reporting(E_ALL);
 if (isset($_SESSION["habrix_admin_loggedin"])) {
     header("Location: index.php");
