@@ -31,6 +31,24 @@ $seo = seo_get($con, $current);
     <?php
     include("assets/css/style.php");
     ?>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" integrity="sha384-KZO2FRYNmIHerhfYMjCIUaJeGBRXP7CN24SiNSG+wdDzgwvxWbl16wMVtWiJTcMt" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" integrity="sha384-IrMr0LFnIMa9H6HhC5VVqVuWNEIwspnRLKQc0SUyPj4Cy4s02DiWDZEoJOo5WNK6" crossorigin="anonymous">
+    <style>
+        #page + .select2-container {
+            max-width: 340px;
+            min-width: 0;
+        }
+
+        .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted {
+            background-color: #f3ead6;
+            color: #000;
+        }
+
+        .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+            background-color: #C29300;
+            color: #fff;
+        }
+    </style>
     <title>SEO | Platinum Interiors LLC</title>
 </head>
 
@@ -124,8 +142,16 @@ $seo = seo_get($con, $current);
         </div>
     </section>
     <?php include("assets/content/script.php"); ?>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js" integrity="sha384-JnbsSLBmv2/R0fUmF2XYIcAEMPHEAO51Gitn9IjL4l89uFTIgtLF1+jqIqqd9FSk" crossorigin="anonymous"></script>
     <script>
         changeNav("seo-nav");
+
+        // Without Select2 (blocked or offline) the normal dropdown keeps working
+        if ($.fn.select2) {
+            $('#page').select2({ theme: 'bootstrap-5', width: '100%' }).on('select2:open', function () {
+                document.querySelector('.select2-container--open .select2-search__field').focus();
+            });
+        }
 
         $('[data-count]').each(function () {
             const label = $(this), field = $('#' + label.data('count'));
