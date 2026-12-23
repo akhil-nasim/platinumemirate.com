@@ -81,6 +81,12 @@
                         <span class="text nav-text">SEO</span>
                     </a>
                 </li>
+                <li class="nav-link" id="sitemap-nav">
+                    <a href="sitemap.php">
+                        <i class="bi bi-diagram-3 me-2 icon"></i>
+                        <span class="text nav-text">Sitemap</span>
+                    </a>
+                </li>
                 <li class="nav-link" id="settings-nav">
                     <a href="settings.php">
                         <i class="bi bi-gear me-2 icon"></i>
