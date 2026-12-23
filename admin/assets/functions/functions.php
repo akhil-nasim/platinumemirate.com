@@ -953,7 +953,8 @@ if (isset($_POST["update_seo"])) {
     }
 
     seo_install($con);
-    $canonical = seo_canonical($seo['canonical']);
+    $seo['keywords'] = seo_unless_default($seo['keywords'], seo_default_keywords($con));
+    $canonical = seo_canonical(seo_unless_default($seo['canonical'], $_POST["canonical_default"] ?? ''));
     $seo['canonical'] = $canonical ?? seo_get($con, $page)['canonical'];
     $status = seo_save($con, $page, $seo) ? "success=SEO updated successfully" : "error=Failed to update SEO!";
     if ($canonical === null) {

@@ -6,6 +6,8 @@
  */
 require_once __DIR__ . '/../includes/seo.php';
 $seo_fields = seo_get($con, $seo_key ?? '');
+// A new item has no URL yet; edit pages know it from the item's keyword
+$seo_own_url = !empty($seo_key) ? seo_url('/' . strtok($seo_key, ':') . '/' . $keyword) : '';
 ?>
 <div class="border rounded p-3 mb-3 w-100">
     <h6 class="fw-bold mb-1">SEO (optional)</h6>
@@ -23,12 +25,13 @@ $seo_fields = seo_get($con, $seo_key ?? '');
     </div>
     <div class="mb-3">
         <label class="form-label" for="seo_keywords">Meta Keywords :</label>
-        <input type="text" class="form-control form-control-sm" name="seo_keywords" id="seo_keywords" value="<?php echo seo_e($seo_fields['keywords']) ?>" placeholder="keyword one, keyword two">
+        <input type="text" class="form-control form-control-sm" name="seo_keywords" id="seo_keywords" value="<?php echo seo_e($seo_fields['keywords'] ?: seo_default_keywords($con)) ?>" placeholder="keyword one, keyword two">
     </div>
     <div>
         <label class="form-label" for="seo_canonical">Canonical URL :</label>
-        <input type="text" class="form-control form-control-sm" name="seo_canonical" id="seo_canonical" value="<?php echo seo_e($seo_fields['canonical']) ?>" placeholder="Empty uses this page's own URL">
-        <small class="text-muted">Only fill this if another URL is the main version of this page.</small>
+        <input type="text" class="form-control form-control-sm" name="seo_canonical" id="seo_canonical" value="<?php echo seo_e($seo_fields['canonical'] ?: $seo_own_url) ?>" placeholder="Set automatically to this page's own URL">
+        <input type="hidden" name="seo_canonical_default" value="<?php echo seo_e($seo_own_url) ?>">
+        <small class="text-muted">This page's own URL is the default. Change it only if another URL is the main version.</small>
     </div>
 </div>
 <script>
